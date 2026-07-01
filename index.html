@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discipline Flow – King of Art</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#009A44">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DisciplineFlow">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --vert: #009A44;
+  --vert-fonce: #007A35;
+  --orange: #E8841A;
+  --orange-clair: #F5A030;
+  --bleu: #3B82F6;
+  --jaune: #FBBF24;
+  --rouge: #D94035;
+  --bg: #FFFBF4;
+  --surface: #FFFFFF;
+  --surface2: #FFF8EE;
+  --texte: #1A1200;
+  --texte2: #6B5B2E;
+  --border: #F0D9A0;
+  --shadow: 0 4px 24px rgba(0,154,68,0.10);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--texte);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* FOND DÉCORATIF */
+body::before {
+  content:'';
+  position:fixed;
+  top:-200px; right:-200px;
+  width:500px; height:500px;
+  background: radial-gradient(circle, rgba(0,154,68,0.10) 0%, transparent 70%);
+  pointer-events:none; z-index:0;
+}
+body::after {
+  content:'';
+  position:fixed;
+  bottom:-150px; left:-150px;
+  width:400px; height:400px;
+  background: radial-gradient(circle, rgba(232,132,26,0.10) 0%, transparent 70%);
+  pointer-events:none; z-index:0;
+}
+
+.app { position:relative; z-index:1; max-width:480px; margin:0 auto; padding:0 16px 100px; }
+
+/* HEADER */
+.header {
+  padding: 28px 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: fadeDown 0.5s ease both;
+}
+@keyframes fadeDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes scaleIn { from{opacity:0;transform:scale(0.9)} to{opacity:1;transform:scale(1)} }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+
+.logo {
+  display: flex;
+  flex-direction: column;
+}
+.logo-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--texte);
+  letter-spacing: -0.5px;
+}
+.logo-title span { color: var(--vert); }
+.logo-sub {
+  font-size: 11px;
+  color: var(--texte2);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.streak-badge {
+  background: linear-gradient(135deg, var(--orange), #FF8C42);
+  color: white;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 4px 12px rgba(255,107,53,0.3);
+}
+
+/* CITATION MOTIVATION */
+.quote-card {
+  background: linear-gradient(135deg, var(--vert), var(--vert-fonce));
+  border-radius: 20px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  color: white;
+  animation: fadeUp 0.5s 0.1s ease both;
+  position: relative;
+  overflow: hidden;
+}
+.quote-card::before {
+  content: '❝';
+  position: absolute;
+  right: 16px; top: 8px;
+  font-size: 48px;
+  opacity: 0.15;
+  font-family: Georgia, serif;
+}
+.quote-text {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+.quote-author {
+  font-size: 11px;
+  opacity: 0.75;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 5px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.5s 0.15s ease both;
+  border: 1px solid var(--border);
+}
+.tab {
+  flex: 1;
+  padding: 9px 2px;
+  border: none;
+  background: none;
+  border-radius: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--texte2);
+  cursor: pointer;
+  transition: all 0.25s;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.tab .tab-icon { font-size: 17px; }
+.tab.active {
+  background: var(--vert);
+  color: white;
+  box-shadow: 0 4px 12px rgba(0,200,150,0.35);
+}
+
+/* SECTIONS */
+.section { display: none; animation: scaleIn 0.3s ease both; }
+.section.active { display: block; }
+
+/* CARD GÉNÉRIQUE */
+.card {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.section-title {
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--texte);
+}
+
+/* PLANNING */
+.matiere-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+input[type="text"], input[type="number"], input[type="time"], select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  color: var(--texte);
+  background: var(--surface2);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--vert);
+  box-shadow: 0 0 0 3px rgba(0,200,150,0.15);
+}
+
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--vert), var(--vert-fonce));
+  color: white;
+  box-shadow: 0 4px 14px rgba(0,200,150,0.3);
+  width: 100%;
+}
+.btn-primary:hover { box-shadow: 0 6px 20px rgba(0,200,150,0.4); }
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+.btn-danger { background: #FEE2E2; color: var(--rouge); }
+.btn-orange { background: linear-gradient(135deg, var(--orange), #FF8C42); color: white; box-shadow: 0 4px 14px rgba(255,107,53,0.3); width:100%; }
+
+/* MATIÈRE ITEM */
+.matiere-list { display: flex; flex-direction: column; gap: 10px; }
+.matiere-item {
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: fadeUp 0.3s ease both;
+}
+.matiere-color {
+  width: 10px; height: 40px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.matiere-info { flex: 1; }
+.matiere-nom { font-weight: 700; font-size: 15px; }
+.matiere-detail { font-size: 12px; color: var(--texte2); margin-top: 2px; }
+.matiere-actions { display: flex; gap: 6px; }
+
+/* JOURS SEMAINE */
+.jours-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 14px;
+}
+.jour-btn {
+  padding: 8px 4px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface2);
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--texte2);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+.jour-btn.selected {
+  background: var(--vert);
+  color: white;
+  border-color: var(--vert);
+}
+
+/* COULEURS MATIÈRE */
+.color-picker {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.color-opt {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.color-opt:hover { transform: scale(1.15); }
+.color-opt.selected { border-color: var(--texte); transform: scale(1.1); }
+
+/* POMODORO */
+.timer-display {
+  text-align: center;
+  padding: 30px 0 20px;
+}
+.timer-circle {
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: var(--surface);
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 8px 32px rgba(0,200,150,0.15), inset 0 0 0 8px var(--bg);
+  border: 6px solid var(--vert);
+  transition: border-color 0.5s;
+}
+.timer-circle.pause-mode { border-color: var(--orange); }
+.timer-circle.break-mode { border-color: var(--bleu); }
+.timer-time {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  color: var(--texte);
+  letter-spacing: -2px;
+  line-height: 1;
+}
+.timer-label {
+  font-size: 12px;
+  color: var(--texte2);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+.timer-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.timer-btn {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.timer-btn:active { transform: scale(0.92); }
+.timer-btn-main {
+  width: 72px; height: 72px;
+  background: linear-gradient(135deg, var(--vert), var(--vert-fonce));
+  color: white;
+  box-shadow: 0 6px 20px rgba(0,200,150,0.35);
+  font-size: 28px;
+}
+.timer-btn-sec {
+  background: var(--surface);
+  color: var(--texte2);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+  font-size: 20px;
+}
+
+.pomodoro-settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.setting-item { text-align: center; }
+.setting-label { font-size: 11px; color: var(--texte2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; font-weight: 600; }
+.setting-val { font-size: 20px; font-weight: 700; color: var(--vert); }
+
+.session-count {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.session-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: background 0.3s;
+}
+.session-dot.done { background: var(--vert); }
+.session-dot.current { background: var(--orange); animation: pulse 1s infinite; }
+
+/* NOTES */
+.notes-grid { display: flex; flex-direction: column; gap: 10px; }
+
+.note-item {
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  animation: fadeUp 0.3s ease both;
+}
+.note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.note-matiere {
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.note-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+.note-slider-wrap { margin-bottom: 6px; }
+.note-slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--texte2);
+  margin-bottom: 4px;
+}
+.note-slider-label span { font-weight: 700; color: var(--texte); }
+
+input[type="range"] {
+  width: 100%;
+  -webkit-appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--vert);
+  border: 3px solid white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  cursor: pointer;
+}
+
+.moyenne-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.progress-global {
+  background: linear-gradient(135deg, var(--vert), var(--vert-fonce));
+  border-radius: 20px;
+  padding: 20px;
+  color: white;
+  margin-bottom: 14px;
+  text-align: center;
+}
+.progress-global .big-num {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1;
+  margin: 8px 0;
+}
+.progress-global .label { font-size: 12px; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; }
+
+/* MOTIVATION */
+.objectif-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  animation: fadeUp 0.3s ease both;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.objectif-item.done {
+  border-color: var(--vert);
+  background: #F0FFF8;
+}
+.objectif-check {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+.objectif-item.done .objectif-check {
+  background: var(--vert);
+  border-color: var(--vert);
+  color: white;
+}
+.objectif-texte {
+  font-size: 14px;
+  font-weight: 500;
+  flex: 1;
+}
+.objectif-item.done .objectif-texte {
+  text-decoration: line-through;
+  color: var(--texte2);
+}
+
+.citation-motivation {
+  background: linear-gradient(135deg, #FFF7ED, #FFEDD5);
+  border: 1.5px solid #FED7AA;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+.citation-motivation .cit-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: #92400E;
+  line-height: 1.5;
+  margin-bottom: 6px;
+  font-style: italic;
+}
+.citation-motivation .cit-btn {
+  background: var(--orange);
+  color: white;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+}
+.stat-card .stat-num {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--vert);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-card .stat-label {
+  font-size: 11px;
+  color: var(--texte2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: white;
+  border-top: 1px solid var(--border);
+  padding: 8px 16px 20px;
+  display: flex;
+  justify-content: space-around;
+  z-index: 100;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+}
+
+/* EMPTY STATE */
+.empty-state {
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--texte2);
+}
+.empty-state .empty-icon { font-size: 40px; margin-bottom: 10px; }
+.empty-state p { font-size: 14px; line-height: 1.5; }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  top: 20px; left: 50%;
+  transform: translateX(-50%) translateY(-80px);
+  background: var(--texte);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 1000;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* BANNIÈRE DRAPEAU NIGÉRIEN */
+.niger-banner {
+  background: #F5F5F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  border-bottom: 3px solid var(--vert);
+}
+.niger-text {
+  background: rgba(255,255,255,0.95);
+  color: var(--texte);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+}
+/* Drapeau Niger : horizontal — orange haut, blanc milieu (cercle orange), vert bas */
+.drapeau {
+  display: flex;
+  flex-direction: column;
+  width: 36px;
+  height: 24px;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+  flex-shrink: 0;
+}
+.flag-orange-top { height: 8px; background: #E8841A; }
+.flag-blanc {
+  height: 8px;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flag-cercle { width: 5px; height: 5px; border-radius: 50%; background: #E8841A; }
+.flag-vert-bot { height: 8px; background: #009A44; }
+
+label.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--texte2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+}
+
+/* ===== MODAL ONBOARDING ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26,18,0,0.55);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.25s ease both;
+}
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.modal-overlay.hidden { display: none; }
+.modal-box {
+  background: var(--surface);
+  border-radius: 22px;
+  max-width: 420px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 24px 22px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: scaleIn 0.3s ease both;
+}
+.modal-emoji { font-size: 40px; text-align: center; margin-bottom: 6px; }
+.modal-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 4px;
+  color: var(--texte);
+}
+.modal-title span { color: var(--vert); }
+.modal-sub {
+  text-align: center;
+  font-size: 13px;
+  color: var(--texte2);
+  margin-bottom: 18px;
+}
+.onb-step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.onb-step:last-of-type { border-bottom: none; }
+.onb-num {
+  flex-shrink: 0;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  background: var(--surface2);
+}
+.onb-txt-title { font-weight: 700; font-size: 14px; margin-bottom: 2px; color: var(--texte); }
+.onb-txt-desc { font-size: 12.5px; color: var(--texte2); line-height: 1.45; }
+.onb-tip {
+  margin-top: 14px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: var(--texte2);
+  line-height: 1.5;
+}
+.modal-close-btn {
+  margin-top: 18px;
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 13px;
+  background: var(--vert);
+  color: white;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ===== AIDE TAB ===== */
+.aide-step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.aide-step:last-of-type { border-bottom: none; }
+.aide-icon-box {
+  flex-shrink: 0;
+  width: 38px; height: 38px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  background: var(--surface2);
+}
+.aide-txt-title { font-weight: 700; font-size: 14px; margin-bottom: 3px; color: var(--texte); }
+.aide-txt-desc { font-size: 13px; color: var(--texte2); line-height: 1.5; }
+.aide-link-btn {
+  margin-top: 8px;
+  border: none;
+  background: none;
+  color: var(--vert-fonce);
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+</style>
+</head>
+<body>
+
+<!-- MODAL ONBOARDING (1er lancement) -->
+<div class="modal-overlay hidden" id="onboarding-modal">
+  <div class="modal-box">
+    <div class="modal-emoji">👋</div>
+    <div class="modal-title">Bienvenue sur Discipline<span>Flow</span> !</div>
+    <div class="modal-sub">Voici comment tirer le meilleur de l'app en 4 étapes</div>
+
+    <div class="onb-step">
+      <div class="onb-num">📚</div>
+      <div>
+        <div class="onb-txt-title">1. Planning</div>
+        <div class="onb-txt-desc">Commence ici. Ajoute chaque matière avec ses heures hebdo, son coefficient (ça calcule sa priorité) et les jours où tu l'étudies.</div>
+      </div>
+    </div>
+    <div class="onb-step">
+      <div class="onb-num">⏱️</div>
+      <div>
+        <div class="onb-txt-title">2. Focus</div>
+        <div class="onb-txt-desc">Lance le minuteur Pomodoro pendant tes révisions. Choisis une matière, travaille 25 min, pause 5 min (ajustable).</div>
+      </div>
+    </div>
+    <div class="onb-step">
+      <div class="onb-num">📊</div>
+      <div>
+        <div class="onb-txt-title">3. Notes</div>
+        <div class="onb-txt-desc">Glisse le curseur pour entrer tes notes par matière. Ta moyenne générale se calcule automatiquement.</div>
+      </div>
+    </div>
+    <div class="onb-step">
+      <div class="onb-num">🎯</div>
+      <div>
+        <div class="onb-txt-title">4. Objectifs</div>
+        <div class="onb-txt-desc">Fixe-toi des objectifs du jour, coche-les, et regarde ton streak 🔥 grandir jour après jour.</div>
+      </div>
+    </div>
+
+    <div class="onb-tip">💡 <strong>Astuce :</strong> un rappel s'affiche chaque jour avec les matières prévues. Tes données restent sur cet appareil — pense à ne pas vider le cache de ton navigateur ! Besoin d'aide plus tard ? L'onglet <strong>❓ Aide</strong> est toujours disponible.</div>
+
+    <button class="modal-close-btn" onclick="fermerOnboarding()">✅ Compris, allons-y !</button>
+  </div>
+</div>
+
+<!-- BANNIÈRE DRAPEAU NIGÉRIEN -->
+<div class="niger-banner">
+  <div class="drapeau">
+    <div class="flag-orange-top"></div>
+    <div class="flag-blanc"><div class="flag-cercle"></div></div>
+    <div class="flag-vert-bot"></div>
+  </div>
+  <span class="niger-text">🇳🇪 Fait au Niger · Made in Niger</span>
+  <div class="drapeau">
+    <div class="flag-orange-top"></div>
+    <div class="flag-blanc"><div class="flag-cercle"></div></div>
+    <div class="flag-vert-bot"></div>
+  </div>
+</div>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">
+      <div class="logo-title">Discipline<span>Flow</span></div>
+      <div class="logo-sub">by King of Art</div>
+    </div>
+    <div class="streak-badge" id="streak-badge">🔥 <span id="streak-num">0</span> jour(s)</div>
+  </div>
+
+  <!-- CITATION -->
+  <div class="quote-card">
+    <div class="quote-text" id="quote-text">Le succès, c'est d'aller d'échec en échec sans perdre son enthousiasme.</div>
+    <div class="quote-author">— Winston Churchill</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('planning')">
+      <span class="tab-icon">📚</span> Planning
+    </button>
+    <button class="tab" onclick="showTab('pomodoro')">
+      <span class="tab-icon">⏱️</span> Focus
+    </button>
+    <button class="tab" onclick="showTab('notes')">
+      <span class="tab-icon">📊</span> Notes
+    </button>
+    <button class="tab" onclick="showTab('motivation')">
+      <span class="tab-icon">🎯</span> Objectifs
+    </button>
+    <button class="tab" onclick="showTab('aide')">
+      <span class="tab-icon">❓</span> Aide
+    </button>
+  </div>
+
+  <!-- RAPPEL TÂCHES DU JOUR -->
+  <div id="rappel-banner" style="display:none; margin-bottom:14px; animation: fadeUp 0.4s ease both;">
+    <div style="background:linear-gradient(135deg,#FFF8EE,#FFE8C0); border:1.5px solid var(--orange); border-radius:14px; padding:12px 16px; display:flex; align-items:flex-start; gap:10px;">
+      <span style="font-size:20px; flex-shrink:0;">🔔</span>
+      <div style="flex:1;">
+        <div style="font-weight:700; font-size:13px; color:var(--orange); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.5px;">🔔 Rappel — Matières de <span id="rappel-jour"></span></div>
+        <div id="rappel-liste" style="font-size:13px; color:var(--texte); line-height:1.6;"></div>
+      </div>
+      <button onclick="document.getElementById('rappel-banner').style.display='none'" style="background:none;border:none;font-size:16px;cursor:pointer;color:var(--texte2);flex-shrink:0;">✕</button>
+    </div>
+  </div>
+
+  <!-- ===================== PLANNING ===================== -->
+  <div class="section active" id="section-planning">
+
+    <div class="card">
+      <div class="section-title">➕ Ajouter une matière</div>
+
+      <div class="matiere-form">
+        <div>
+          <label class="field-label">Nom de la matière</label>
+          <input type="text" id="mat-nom" placeholder="Ex: Mathématiques, Français...">
+        </div>
+        <div class="row-2">
+          <div>
+            <label class="field-label">Heures / semaine</label>
+            <input type="number" id="mat-heures" placeholder="Ex: 5" min="1" max="40">
+          </div>
+          <div>
+            <label class="field-label">Coefficient</label>
+            <input type="number" id="mat-coeff" placeholder="Ex: 4" min="1" max="10" oninput="previewPriorite(this.value)">
+          </div>
+        </div>
+
+        <div id="priorite-preview" style="display:none; margin-top:-4px; margin-bottom:4px;">
+          <div style="display:flex; align-items:center; gap:6px; background:var(--surface2); border:1.5px solid var(--border); border-radius:10px; padding:8px 12px; font-size:13px;">
+            <span>Priorité calculée :</span>
+            <span id="priorite-label" style="font-weight:700;"></span>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">Jours d'étude</label>
+          <div class="jours-grid" id="jours-grid">
+            <button class="jour-btn" data-jour="Lun" onclick="toggleJour(this)">Lun</button>
+            <button class="jour-btn" data-jour="Mar" onclick="toggleJour(this)">Mar</button>
+            <button class="jour-btn" data-jour="Mer" onclick="toggleJour(this)">Mer</button>
+            <button class="jour-btn" data-jour="Jeu" onclick="toggleJour(this)">Jeu</button>
+            <button class="jour-btn" data-jour="Ven" onclick="toggleJour(this)">Ven</button>
+            <button class="jour-btn" data-jour="Sam" onclick="toggleJour(this)">Sam</button>
+            <button class="jour-btn" data-jour="Dim" onclick="toggleJour(this)">Dim</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">Couleur</label>
+          <div class="color-picker" id="color-picker">
+            <div class="color-opt selected" style="background:#00C896" data-color="#00C896" onclick="selectColor(this)"></div>
+            <div class="color-opt" style="background:#3B82F6" data-color="#3B82F6" onclick="selectColor(this)"></div>
+            <div class="color-opt" style="background:#FF6B35" data-color="#FF6B35" onclick="selectColor(this)"></div>
+            <div class="color-opt" style="background:#FBBF24" data-color="#FBBF24" onclick="selectColor(this)"></div>
+            <div class="color-opt" style="background:#EF4444" data-color="#EF4444" onclick="selectColor(this)"></div>
+            <div class="color-opt" style="background:#8B5CF6" data-color="#8B5CF6" onclick="selectColor(this)"></div>
+            <div class="color-opt" style="background:#EC4899" data-color="#EC4899" onclick="selectColor(this)"></div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="ajouterMatiere()">✅ Ajouter au planning</button>
+      </div>
+    </div>
+
+    <div class="section-title">📋 Mon Planning</div>
+    <div class="matiere-list" id="matiere-list">
+      <div class="empty-state">
+        <div class="empty-icon">📚</div>
+        <p>Aucune matière ajoutée.<br>Commence par ajouter tes matières !</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== POMODORO ===================== -->
+  <div class="section" id="section-pomodoro">
+
+    <div class="card">
+      <div class="section-title">⏱️ Minuteur Focus</div>
+
+      <div class="pomodoro-settings">
+        <div class="setting-item">
+          <div class="setting-label">Travail</div>
+          <div class="setting-val" id="set-travail">25 min</div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-label">Pause</div>
+          <div class="setting-val" id="set-pause">5 min</div>
+        </div>
+      </div>
+
+      <div class="row-2" style="margin-bottom:8px">
+        <div>
+          <label class="field-label">Durée travail (min)</label>
+          <input type="number" id="input-travail" value="25" min="1" max="90" onchange="updateSettings()" oninput="updateSettings()">
+        </div>
+        <div>
+          <label class="field-label">Durée pause (min)</label>
+          <input type="number" id="input-pause" value="5" min="1" max="24" onchange="updateSettings()" oninput="updateSettings()">
+        </div>
+      </div>
+      <div style="font-size:11px; color:var(--texte2); margin-bottom:14px; display:flex; align-items:center; gap:5px;">
+        <span style="color:var(--orange);">⚠️</span> La pause doit toujours être inférieure au temps de travail.
+      </div>
+
+      <div>
+        <label class="field-label">Matière en cours</label>
+        <select id="pomo-matiere">
+          <option value="">— Choisir une matière —</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="timer-display">
+        <div class="session-count" id="session-dots">
+          <div class="session-dot current"></div>
+          <div class="session-dot"></div>
+          <div class="session-dot"></div>
+          <div class="session-dot"></div>
+        </div>
+
+        <div class="timer-circle" id="timer-circle">
+          <div class="timer-time" id="timer-time">25:00</div>
+          <div class="timer-label" id="timer-label">FOCUS</div>
+        </div>
+
+        <div class="timer-controls">
+          <button class="timer-btn timer-btn-sec" onclick="resetTimer()" title="Reset">🔄</button>
+          <button class="timer-btn timer-btn-main" id="btn-play" onclick="toggleTimer()">▶️</button>
+          <button class="timer-btn timer-btn-sec" onclick="skipSession()" title="Passer">⏭️</button>
+        </div>
+      </div>
+
+      <div style="text-align:center; color:var(--texte2); font-size:13px;" id="pomo-status">
+        Prêt à commencer ! Lance le minuteur. 💪
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-sessions">0</div>
+        <div class="stat-label">Sessions aujourd'hui</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-minutes">0</div>
+        <div class="stat-label">Minutes de focus</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== NOTES ===================== -->
+  <div class="section" id="section-notes">
+
+    <div class="progress-global" id="progress-global">
+      <div class="label">Moyenne Générale</div>
+      <div class="big-num" id="moyenne-generale">—</div>
+      <div id="mention-label" style="font-size:13px; opacity:0.85;">Ajoute tes notes pour commencer</div>
+    </div>
+
+    <div class="section-title">📝 Mes Notes</div>
+    <div class="notes-grid" id="notes-grid">
+      <div class="empty-state">
+        <div class="empty-icon">📊</div>
+        <p>Ajoute d'abord des matières dans le Planning pour saisir tes notes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MOTIVATION ===================== -->
+  <div class="section" id="section-motivation">
+
+    <div class="citation-motivation">
+      <div class="cit-text" id="cit-motivation">"Commence là où tu es, utilise ce que tu as, fais ce que tu peux."</div>
+      <button class="cit-btn" onclick="nouvelleCitation()">✨ Nouvelle citation</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="obj-done-count">0</div>
+        <div class="stat-label">Objectifs atteints</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="streak-count">0</div>
+        <div class="stat-label">Jours de suite 🔥</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">🎯 Mes Objectifs du jour</div>
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <input type="text" id="obj-input" placeholder="Ex: Réviser chapitre 3..." style="flex:1">
+        <button class="btn btn-primary btn-sm" style="width:auto; white-space:nowrap" onclick="ajouterObjectif()">+ Ajouter</button>
+      </div>
+      <div id="objectifs-list">
+        <div class="empty-state" style="padding:16px 0;">
+          <div class="empty-icon">✅</div>
+          <p>Aucun objectif. Fixe-toi des buts pour aujourd'hui !</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">💡 Conseils d'étude</div>
+      <div style="display:flex; flex-direction:column; gap:10px;" id="conseils-list"></div>
+    </div>
+  </div>
+
+  <!-- ===================== AIDE ===================== -->
+  <div class="section" id="section-aide">
+
+    <div class="quote-card" style="background:linear-gradient(135deg, var(--orange), var(--orange-clair));">
+      <div class="quote-text" style="font-size:15px; font-weight:700;">👋 Guide rapide de Discipline Flow</div>
+      <div class="quote-text" style="font-size:13px; font-weight:400; margin-top:4px;">Tout ce qu'il faut savoir pour bien utiliser l'app.</div>
+    </div>
+
+    <div class="card" id="install-card">
+      <div class="section-title">📲 Installer l'app</div>
+      <div class="aide-txt-desc" style="margin-bottom:12px;">Installe Discipline Flow sur ton écran d'accueil pour l'ouvrir comme une vraie app, sans passer par le navigateur.</div>
+
+      <button class="modal-close-btn" id="install-btn" style="display:none;" onclick="installerApp()">⬇️ Installer maintenant</button>
+
+      <div class="aide-step" style="margin-top:6px;">
+        <div class="aide-icon-box">🍎</div>
+        <div>
+          <div class="aide-txt-title">Sur iPhone / iPad (Safari)</div>
+          <div class="aide-txt-desc">Appuie sur l'icône <strong>Partager</strong> (le carré avec la flèche) en bas de l'écran, puis choisis <strong>« Sur l'écran d'accueil »</strong>.</div>
+        </div>
+      </div>
+
+      <div class="aide-step">
+        <div class="aide-icon-box">🤖</div>
+        <div>
+          <div class="aide-txt-title">Sur Android (Chrome)</div>
+          <div class="aide-txt-desc">Appuie sur le bouton ⬇️ ci-dessus. S'il n'apparaît pas, ouvre le menu <strong>⋮</strong> en haut à droite, puis <strong>« Installer l'application »</strong> ou <strong>« Ajouter à l'écran d'accueil »</strong>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">🧭 Comment ça marche</div>
+
+      <div class="aide-step">
+        <div class="aide-icon-box">📚</div>
+        <div>
+          <div class="aide-txt-title">Planning</div>
+          <div class="aide-txt-desc">Ajoute tes matières avec leurs heures/semaine et leur coefficient — la priorité se calcule toute seule. Choisis les jours d'étude et une couleur pour repérer chaque matière d'un coup d'œil.</div>
+        </div>
+      </div>
+
+      <div class="aide-step">
+        <div class="aide-icon-box">⏱️</div>
+        <div>
+          <div class="aide-txt-title">Focus (Pomodoro)</div>
+          <div class="aide-txt-desc">Choisis une matière, lance le minuteur : 25 min de travail, 5 min de pause (modifiable). Chaque session terminée compte dans tes stats du jour et fait avancer ta matière vers son objectif quotidien.</div>
+        </div>
+      </div>
+
+      <div class="aide-step">
+        <div class="aide-icon-box">📊</div>
+        <div>
+          <div class="aide-txt-title">Notes</div>
+          <div class="aide-txt-desc">Glisse le curseur sur /20 pour chaque matière. Ta moyenne générale et ta mention (Passable, Bien, Très Bien...) se mettent à jour automatiquement.</div>
+        </div>
+      </div>
+
+      <div class="aide-step">
+        <div class="aide-icon-box">🎯</div>
+        <div>
+          <div class="aide-txt-title">Objectifs</div>
+          <div class="aide-txt-desc">Note 1 à 3 objectifs pour la journée et coche-les au fur et à mesure. Termine toutes tes matières prévues du jour pour faire grimper ton streak 🔥. Clique sur "Nouvelle citation" pour te motiver.</div>
+        </div>
+      </div>
+
+      <div class="aide-step">
+        <div class="aide-icon-box">🔔</div>
+        <div>
+          <div class="aide-txt-title">Rappel du jour</div>
+          <div class="aide-txt-desc">Une bannière apparaît automatiquement en haut avec les matières prévues aujourd'hui, selon ton planning.</div>
+        </div>
+      </div>
+
+      <div class="aide-step">
+        <div class="aide-icon-box">💾</div>
+        <div>
+          <div class="aide-txt-title">Sauvegarde des données</div>
+          <div class="aide-txt-desc">Tout est enregistré directement sur ton appareil (aucun compte requis). Évite de vider le cache/les données du navigateur, sinon tout sera perdu.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">❓ Questions fréquentes</div>
+
+      <div class="aide-step">
+        <div class="aide-icon-box">🔥</div>
+        <div>
+          <div class="aide-txt-title">Comment garder mon streak ?</div>
+          <div class="aide-txt-desc">Termine, via le Pomodoro, le temps prévu pour chaque matière programmée aujourd'hui. Le streak augmente automatiquement une fois que tout est fait.</div>
+        </div>
+      </div>
+
+      <div class="aide-step">
+        <div class="aide-icon-box">📱</div>
+        <div>
+          <div class="aide-txt-title">Puis-je utiliser l'app sur plusieurs appareils ?</div>
+          <div class="aide-txt-desc">Non, les données sont locales à chaque appareil/navigateur. Utilise toujours le même appareil pour garder ta progression.</div>
+        </div>
+      </div>
+
+      <div class="aide-step">
+        <div class="aide-icon-box">🔁</div>
+        <div>
+          <div class="aide-txt-title">Je veux revoir le guide de bienvenue</div>
+          <div class="aide-txt-desc">Clique sur le bouton ci-dessous pour le réafficher à tout moment.</div>
+          <button class="aide-link-btn" onclick="ouvrirOnboarding()">↻ Revoir le guide d'accueil</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// =================== DONNÉES ===================
+let matieres = JSON.parse(localStorage.getItem('df_matieres') || '[]');
+let notes = JSON.parse(localStorage.getItem('df_notes') || '{}');
+let objectifs = JSON.parse(localStorage.getItem('df_objectifs') || '[]');
+let statsToday = JSON.parse(localStorage.getItem('df_stats') || '{"sessions":0,"minutes":0,"date":""}');
+let streak = parseInt(localStorage.getItem('df_streak') || '0');
+
+// Réinitialiser stats si nouveau jour
+const today = new Date().toDateString();
+if (statsToday.date !== today) {
+  statsToday = { sessions: 0, minutes: 0, date: today };
+  saveStats();
+}
+
+// =================== UTILS ===================
+function save() {
+  localStorage.setItem('df_matieres', JSON.stringify(matieres));
+  localStorage.setItem('df_notes', JSON.stringify(notes));
+  localStorage.setItem('df_objectifs', JSON.stringify(objectifs));
+}
+function saveStats() { localStorage.setItem('df_stats', JSON.stringify(statsToday)); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// =================== RAPPEL PLANNING DU JOUR ===================
+const JOURS_SEMAINE = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+
+function getJourAujourdhui() {
+  return JOURS_SEMAINE[new Date().getDay()];
+}
+
+function getMatieresAujourdhui() {
+  const jourNow = getJourAujourdhui();
+  return matieres.filter(m => m.jours.includes(jourNow));
+}
+
+function getMinutesObjectifParJour(m) {
+  // heures totales / nb de jours d'étude = temps par session
+  const nbJours = m.jours.length || 1;
+  return Math.round((m.heures * 60) / nbJours);
+}
+
+function getProgressMatiere(matiereId) {
+  // Minutes accumulées aujourd'hui pour cette matière via le pomodoro
+  const key = 'df_prog_' + today + '_' + matiereId;
+  return parseInt(localStorage.getItem(key) || '0');
+}
+
+function addProgressMatiere(matiereId, minutes) {
+  const key = 'df_prog_' + today + '_' + matiereId;
+  const actuel = getProgressMatiere(matiereId);
+  localStorage.setItem(key, actuel + minutes);
+}
+
+function afficherRappel() {
+  const banner = document.getElementById('rappel-banner');
+  const liste = document.getElementById('rappel-liste');
+  const matieresAuj = getMatieresAujourdhui();
+
+  if (matieresAuj.length === 0) {
+    banner.style.display = 'none';
+    return;
+  }
+
+  const jourNow = getJourAujourdhui();
+  const JOURS_COMPLETS = { 'Lun':'Lundi', 'Mar':'Mardi', 'Mer':'Mercredi', 'Jeu':'Jeudi', 'Ven':'Vendredi', 'Sam':'Samedi', 'Dim':'Dimanche' };
+  const el = document.getElementById('rappel-jour');
+  if (el) el.textContent = JOURS_COMPLETS[jourNow] || jourNow;
+  let html = '';
+  let toutFait = true;
+
+  matieresAuj.forEach(m => {
+    const objectifMin = getMinutesObjectifParJour(m);
+    const progressMin = getProgressMatiere(m.id);
+    const pct = Math.min(100, Math.round((progressMin / objectifMin) * 100));
+    const fait = progressMin >= objectifMin;
+    if (!fait) toutFait = false;
+
+    const barColor = fait ? '#009A44' : progressMin > 0 ? '#E8841A' : '#D94035';
+    const statut = fait ? '✅' : progressMin > 0 ? '⏳' : '📖';
+
+    html += `
+      <div data-matiere-id="${m.id}" style="margin-bottom:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+          <span style="font-weight:600;">${statut} ${m.nom} <span style="color:var(--texte2); font-weight:400; font-size:11px;">(Coeff ${m.coeff || '?'})</span></span>
+          <span class="rappel-min-${m.id}" style="font-size:11px; font-weight:700; color:${barColor};">${progressMin}/${objectifMin} min</span>
+        </div>
+        <div style="height:6px; background:#F0D9A0; border-radius:3px; overflow:hidden;">
+          <div class="rappel-bar-${m.id}" style="height:100%; width:${pct}%; background:${barColor}; border-radius:3px; transition:width 0.6s ease;"></div>
+        </div>
+      </div>`;
+  });
+
+  if (toutFait) {
+    html = `<div style="color:#009A44; font-weight:700; font-size:13px;">🎉 Toutes les matières du jour sont complètes !</div>`;
+  }
+
+  liste.innerHTML = html;
+  banner.style.display = 'block';
+}
+
+function mettreAJourBarreRappel(matiereId) {
+  const m = matieres.find(x => x.id === matiereId);
+  if (!m) return;
+
+  const objectifMin = getMinutesObjectifParJour(m);
+  const progressMin = getProgressMatiere(matiereId);
+  const pct = Math.min(100, Math.round((progressMin / objectifMin) * 100));
+  const fait = progressMin >= objectifMin;
+  const barColor = fait ? '#009A44' : '#E8841A';
+
+  // Mettre à jour la barre et le texte de cette matière uniquement
+  const bar = document.querySelector(`.rappel-bar-${matiereId}`);
+  const label = document.querySelector(`.rappel-min-${matiereId}`);
+  const row = document.querySelector(`[data-matiere-id="${matiereId}"]`);
+
+  if (bar) {
+    bar.style.width = pct + '%';
+    bar.style.background = barColor;
+  }
+  if (label) {
+    label.textContent = `${progressMin}/${objectifMin} min`;
+    label.style.color = barColor;
+  }
+
+  // Mettre à jour l'emoji statut dans le texte
+  if (row) {
+    const span = row.querySelector('span[style*="font-weight:600"]');
+    if (span && fait) {
+      // Remplace l'emoji au début
+      span.childNodes[0].textContent = span.childNodes[0].textContent.replace(/^[📖⏳✅]/, '✅');
+    }
+  }
+
+  // Vérifier si tout est fait → message de félicitations
+  const matieresAuj = getMatieresAujourdhui();
+  const toutFait = matieresAuj.every(x => getProgressMatiere(x.id) >= getMinutesObjectifParJour(x));
+  if (toutFait) {
+    const liste = document.getElementById('rappel-liste');
+    if (liste) liste.innerHTML = `<div style="color:#009A44; font-weight:700; font-size:13px; text-align:center; padding:4px 0;">🎉 Toutes les matières du jour sont complètes !</div>`;
+    verifierStreakPlanning();
+  }
+}
+
+function verifierStreakPlanning() {
+  const matieresAuj = getMatieresAujourdhui();
+  if (matieresAuj.length === 0) return;
+
+  const toutFait = matieresAuj.every(m => {
+    return getProgressMatiere(m.id) >= getMinutesObjectifParJour(m);
+  });
+
+  if (toutFait) {
+    const lastStreakDate = localStorage.getItem('df_streak_date');
+    if (lastStreakDate !== today) {
+      streak++;
+      localStorage.setItem('df_streak', streak);
+      localStorage.setItem('df_streak_date', today);
+      document.getElementById('streak-num').textContent = streak;
+      document.getElementById('streak-count').textContent = streak;
+      showToast('🔥 +1 jour d\'affilé ! Toutes les matières du jour terminées !');
+    }
+  }
+}
+
+function showTab(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-' + tab).classList.add('active');
+  event.currentTarget.classList.add('active');
+
+  afficherRappel();
+  if (tab === 'notes') renderNotes();
+  if (tab === 'pomodoro') updatePomodoroSelect();
+  if (tab === 'motivation') renderMotivation();
+}
+
+// =================== PLANNING ===================
+let selectedJours = [];
+let selectedColor = '#00C896';
+
+function toggleJour(btn) {
+  const jour = btn.dataset.jour;
+  if (selectedJours.includes(jour)) {
+    selectedJours = selectedJours.filter(j => j !== jour);
+    btn.classList.remove('selected');
+  } else {
+    selectedJours.push(jour);
+    btn.classList.add('selected');
+  }
+}
+
+function selectColor(el) {
+  document.querySelectorAll('.color-opt').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedColor = el.dataset.color;
+}
+
+function getPrioriteFromCoeff(coeff) {
+  if (coeff >= 5) return { val: 'haute', label: '🔴 Haute', color: '#D94035' };
+  if (coeff >= 3) return { val: 'moyenne', label: '🟡 Moyenne', color: '#E8841A' };
+  return { val: 'basse', label: '🟢 Basse', color: '#009A44' };
+}
+
+function previewPriorite(val) {
+  const coeff = parseInt(val);
+  const preview = document.getElementById('priorite-preview');
+  const label = document.getElementById('priorite-label');
+  if (!coeff || coeff < 1) { preview.style.display = 'none'; return; }
+  const p = getPrioriteFromCoeff(coeff);
+  label.textContent = p.label + (coeff >= 5 ? ' (coeff élevé)' : coeff >= 3 ? ' (coeff moyen)' : ' (coeff faible)');
+  label.style.color = p.color;
+  preview.style.display = 'block';
+}
+
+function ajouterMatiere() {
+  const nom = document.getElementById('mat-nom').value.trim();
+  const heures = parseInt(document.getElementById('mat-heures').value);
+  const coeff = parseInt(document.getElementById('mat-coeff').value);
+
+  if (!nom) { showToast('⚠️ Entre le nom de la matière !'); return; }
+  if (!heures || heures < 1) { showToast('⚠️ Entre le nombre d\'heures !'); return; }
+  if (!coeff || coeff < 1) { showToast('⚠️ Entre le coefficient de la matière !'); return; }
+  if (selectedJours.length === 0) { showToast('⚠️ Sélectionne au moins un jour !'); return; }
+
+  const priorite = getPrioriteFromCoeff(coeff);
+  matieres.push({ id: Date.now(), nom, heures, coeff, priorite: priorite.val, jours: [...selectedJours], color: selectedColor });
+  save();
+  renderMatieres();
+
+  // Reset form
+  document.getElementById('mat-nom').value = '';
+  document.getElementById('mat-heures').value = '';
+  document.getElementById('mat-coeff').value = '';
+  document.getElementById('priorite-preview').style.display = 'none';
+  selectedJours = [];
+  document.querySelectorAll('.jour-btn').forEach(b => b.classList.remove('selected'));
+  showToast('✅ ' + nom + ' ajouté ! Priorité : ' + priorite.label);
+}
+
+function supprimerMatiere(id) {
+  matieres = matieres.filter(m => m.id !== id);
+  delete notes[id];
+  save();
+  renderMatieres();
+  showToast('🗑️ Matière supprimée');
+}
+
+function renderMatieres() {
+  const list = document.getElementById('matiere-list');
+  if (matieres.length === 0) {
+    list.innerHTML = `<div class="empty-state"><div class="empty-icon">📚</div><p>Aucune matière ajoutée.<br>Commence par ajouter tes matières !</p></div>`;
+    return;
+  }
+
+  const priColors = { haute: '#D94035', moyenne: '#E8841A', basse: '#009A44' };
+  const priEmoji = { haute: '🔴', moyenne: '🟡', basse: '🟢' };
+
+  list.innerHTML = matieres.map(m => `
+    <div class="matiere-item">
+      <div class="matiere-color" style="background:${m.color}"></div>
+      <div class="matiere-info">
+        <div class="matiere-nom">${m.nom}</div>
+        <div class="matiere-detail">${m.heures}h/sem · Coeff ${m.coeff || '?'} · ${priEmoji[m.priorite]} ${m.priorite} · ${m.jours.join(', ')}</div>
+      </div>
+      <div class="matiere-actions">
+        <button class="btn btn-danger btn-sm" onclick="supprimerMatiere(${m.id})">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// =================== POMODORO ===================
+let timerInterval = null;
+let isRunning = false;
+let isBreak = false;
+let secondsLeft = 25 * 60;
+let workSeconds = 25 * 60;
+let breakSeconds = 5 * 60;
+let sessionsDone = 0;
+let pausesDone = 0;
+
+function updateSettings() {
+  const w = parseInt(document.getElementById('input-travail').value) || 25;
+  let b = parseInt(document.getElementById('input-pause').value) || 5;
+
+  // Règle : pause doit être STRICTEMENT inférieure au temps de travail
+  if (b >= w) {
+    b = w - 1;
+    document.getElementById('input-pause').value = b;
+    showToast('⚠️ La pause doit être inférieure au temps de travail !');
+  }
+
+  // Forcer max dynamique sur l'input pause
+  document.getElementById('input-pause').max = w - 1;
+
+  workSeconds = w * 60;
+  breakSeconds = b * 60;
+  document.getElementById('set-travail').textContent = w + ' min';
+  document.getElementById('set-pause').textContent = b + ' min';
+
+  if (!isRunning) {
+    secondsLeft = isBreak ? breakSeconds : workSeconds;
+    updateTimerDisplay();
+  }
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(secondsLeft / 60);
+  const s = secondsLeft % 60;
+  document.getElementById('timer-time').textContent =
+    String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function toggleTimer() {
+  if (isRunning) {
+    clearInterval(timerInterval);
+    isRunning = false;
+    document.getElementById('btn-play').textContent = '▶️';
+    document.getElementById('pomo-status').textContent = 'En pause... Reprends vite ! 💪';
+    document.getElementById('timer-circle').classList.add('pause-mode');
+  } else {
+    isRunning = true;
+    document.getElementById('btn-play').textContent = '⏸️';
+    document.getElementById('timer-circle').classList.remove('pause-mode');
+    if (!isBreak) document.getElementById('pomo-status').textContent = '🔥 En plein focus ! Concentre-toi !';
+    else document.getElementById('pomo-status').textContent = '☕ Profite de ta pause bien méritée !';
+    timerInterval = setInterval(() => {
+      secondsLeft--;
+      updateTimerDisplay();
+
+      // Mise à jour en temps réel de la barre chaque fois qu'une minute s'écoule (en mode focus uniquement)
+      if (!isBreak && secondsLeft % 60 === 0) {
+        const matiereId = parseInt(document.getElementById('pomo-matiere').value);
+        if (matiereId) {
+          addProgressMatiere(matiereId, 1);
+          mettreAJourBarreRappel(matiereId);
+        }
+      }
+
+      if (secondsLeft <= 0) sessionTerminee();
+    }, 1000);
+  }
+}
+
+function sessionTerminee() {
+  clearInterval(timerInterval);
+  isRunning = false;
+  document.getElementById('btn-play').textContent = '▶️';
+
+  if (!isBreak) {
+    sessionsDone++;
+    const minutesTravail = parseInt(document.getElementById('input-travail').value) || 25;
+    statsToday.sessions++;
+    statsToday.minutes += minutesTravail;
+    saveStats();
+    document.getElementById('stat-sessions').textContent = statsToday.sessions;
+    document.getElementById('stat-minutes').textContent = statsToday.minutes;
+    updateSessionDots();
+
+    const matiereId = parseInt(document.getElementById('pomo-matiere').value);
+    if (matiereId) {
+      mettreAJourBarreRappel(matiereId);
+      const m = matieres.find(x => x.id === matiereId);
+      const objectifMin = getMinutesObjectifParJour(m);
+      const progressMin = getProgressMatiere(matiereId);
+      if (progressMin >= objectifMin) {
+        showToast('🎯 ' + m.nom + ' : objectif du jour atteint !');
+      } else {
+        showToast('🎉 Session terminée ! Tu mérites une pause.');
+      }
+      verifierStreakPlanning();
+      afficherRappel();
+    } else {
+      showToast('🎉 Session terminée ! Tu mérites une pause.');
+    }
+
+    document.getElementById('pomo-status').textContent = '🎉 Bravo ! Prends une pause.';
+
+    if (pausesDone < sessionsDone) {
+      isBreak = true;
+      secondsLeft = breakSeconds;
+      document.getElementById('timer-label').textContent = 'PAUSE';
+      document.getElementById('timer-circle').classList.add('break-mode');
+    } else {
+      showToast('⚠️ Pas de pause supplémentaire, reprends le travail !');
+      secondsLeft = workSeconds;
+      document.getElementById('timer-label').textContent = 'FOCUS';
+    }
+  } else {
+    pausesDone++;
+    showToast('⏰ Pause terminée ! Retour au travail.');
+    document.getElementById('pomo-status').textContent = '💪 Retour au travail !';
+    isBreak = false;
+    secondsLeft = workSeconds;
+    document.getElementById('timer-label').textContent = 'FOCUS';
+    document.getElementById('timer-circle').classList.remove('break-mode');
+  }
+  updateTimerDisplay();
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  isRunning = false; isBreak = false;
+  secondsLeft = workSeconds;
+  document.getElementById('btn-play').textContent = '▶️';
+  document.getElementById('timer-label').textContent = 'FOCUS';
+  document.getElementById('timer-circle').classList.remove('pause-mode', 'break-mode');
+  document.getElementById('pomo-status').textContent = 'Prêt à commencer ! Lance le minuteur. 💪';
+  updateTimerDisplay();
+}
+
+function skipSession() {
+  clearInterval(timerInterval);
+  isRunning = false;
+  secondsLeft = 0;
+  sessionTerminee();
+}
+
+function updateSessionDots() {
+  const dots = document.querySelectorAll('.session-dot');
+  dots.forEach((d, i) => {
+    d.classList.remove('done', 'current');
+    if (i < sessionsDone % 4) d.classList.add('done');
+    else if (i === sessionsDone % 4) d.classList.add('current');
+  });
+}
+
+function updatePomodoroSelect() {
+  const sel = document.getElementById('pomo-matiere');
+  sel.innerHTML = '<option value="">— Choisir une matière —</option>';
+  matieres.forEach(m => {
+    sel.innerHTML += `<option value="${m.id}">${m.nom}</option>`;
+  });
+}
+
+// Init display
+updateTimerDisplay();
+document.getElementById('stat-sessions').textContent = statsToday.sessions;
+document.getElementById('stat-minutes').textContent = statsToday.minutes;
+document.getElementById('streak-num').textContent = streak;
+
+// =================== NOTES ===================
+function renderNotes() {
+  const grid = document.getElementById('notes-grid');
+  if (matieres.length === 0) {
+    grid.innerHTML = `<div class="empty-state"><div class="empty-icon">📊</div><p>Ajoute d'abord des matières dans le Planning pour saisir tes notes.</p></div>`;
+    document.getElementById('moyenne-generale').textContent = '—';
+    document.getElementById('mention-label').textContent = 'Ajoute tes matières pour commencer';
+    return;
+  }
+
+  let total = 0, count = 0;
+  grid.innerHTML = matieres.map(m => {
+    const note = notes[m.id] || 0;
+    total += note; count++;
+    const color = note >= 14 ? '#00C896' : note >= 10 ? '#FBBF24' : '#EF4444';
+    return `
+    <div class="note-item">
+      <div class="note-header">
+        <div class="note-matiere">
+          <div class="note-dot" style="background:${m.color}"></div>
+          ${m.nom}
+        </div>
+        <div class="moyenne-badge" style="background:${color}22; color:${color}">
+          ${note}/20
+        </div>
+      </div>
+      <div class="note-slider-wrap">
+        <div class="note-slider-label">
+          <span>Note</span>
+          <span>${note}/20</span>
+        </div>
+        <input type="range" min="0" max="20" step="0.5" value="${note}"
+          style="background: linear-gradient(to right, ${m.color} 0%, ${m.color} ${note*5}%, var(--border) ${note*5}%)"
+          oninput="updateNote(${m.id}, this.value, this)"
+        >
+        <div class="note-slider-label">
+          <span style="color:var(--rouge)">Faible</span>
+          <span style="color:var(--vert)">Excellent</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const moy = count > 0 ? (total / count).toFixed(2) : 0;
+  document.getElementById('moyenne-generale').textContent = moy;
+  const mention = moy >= 16 ? '🏆 Très Bien !' : moy >= 14 ? '⭐ Bien !' : moy >= 12 ? '👍 Assez Bien' : moy >= 10 ? '✅ Passable' : '📖 Continue les efforts !';
+  document.getElementById('mention-label').textContent = mention;
+}
+
+function updateNote(id, val, slider) {
+  notes[id] = parseFloat(val);
+  save();
+  const color = val >= 14 ? '#00C896' : val >= 10 ? '#FBBF24' : '#EF4444';
+  slider.style.background = `linear-gradient(to right, ${color} 0%, ${color} ${val*5}%, var(--border) ${val*5}%)`;
+  slider.previousElementSibling.querySelector('span:last-child').textContent = val + '/20';
+  slider.closest('.note-item').querySelector('.moyenne-badge').textContent = val + '/20';
+  slider.closest('.note-item').querySelector('.moyenne-badge').style.background = color + '22';
+  slider.closest('.note-item').querySelector('.moyenne-badge').style.color = color;
+
+  // Recalculer moyenne
+  let total = 0, count = 0;
+  matieres.forEach(m => { total += (notes[m.id] || 0); count++; });
+  const moy = count > 0 ? (total / count).toFixed(2) : 0;
+  document.getElementById('moyenne-generale').textContent = moy;
+  const mention = moy >= 16 ? '🏆 Très Bien !' : moy >= 14 ? '⭐ Bien !' : moy >= 12 ? '👍 Assez Bien' : moy >= 10 ? '✅ Passable' : '📖 Continue les efforts !';
+  document.getElementById('mention-label').textContent = mention;
+}
+
+// =================== MOTIVATION ===================
+const citations = [
+  { text: "Commence là où tu es, utilise ce que tu as, fais ce que tu peux.", author: "Arthur Ashe" },
+  { text: "Le seul moyen de faire du bon travail est d'aimer ce que l'on fait.", author: "Steve Jobs" },
+  { text: "L'éducation est l'arme la plus puissante pour changer le monde.", author: "Nelson Mandela" },
+  { text: "Chaque expert a été un jour un débutant.", author: "Proverbe africain" },
+  { text: "La discipline est le pont entre les objectifs et les réalisations.", author: "Jim Rohn" },
+  { text: "Le succès n'est pas final, l'échec n'est pas fatal : c'est le courage de continuer qui compte.", author: "Winston Churchill" },
+  { text: "Investis en toi-même, c'est le meilleur investissement que tu puisses faire.", author: "Warren Buffett" },
+  { text: "Travaille en silence, laisse le succès faire du bruit.", author: "Proverbe africain" },
+  { text: "Un enfant qui n'a pas appris à lire ne peut pas diriger sa nation.", author: "Proverbe nigérien" },
+  { text: "Celui qui apprend et n'applique pas est comme celui qui laboure sans semer.", author: "Proverbe haoussa" },
+  { text: "La connaissance est la seule richesse que personne ne peut te voler.", author: "Proverbe africain" },
+  { text: "Même un long voyage commence par un seul pas.", author: "Lao Tseu" },
+  { text: "Le génie c'est 1% d'inspiration et 99% de transpiration.", author: "Thomas Edison" },
+  { text: "Peu importe ta lenteur, tu avances toujours plus vite que celui qui n'essaie pas.", author: "Confucius" },
+  { text: "Ce que tu fais aujourd'hui peut améliorer tous tes lendemains.", author: "Ralph Marston" },
+  { text: "La réussite appartient à ceux qui se lèvent tôt.", author: "Proverbe africain" },
+  { text: "Celui qui n'a pas voyagé ne connaît que la valeur de sa propre mère.", author: "Proverbe haoussa" },
+  { text: "La patience est la clé du soulagement.", author: "Proverbe islamique" },
+  { text: "L'homme qui déplace des montagnes commence par enlever de petites pierres.", author: "Confucius" },
+  { text: "N'aie pas peur d'avancer lentement, aie peur de t'arrêter.", author: "Proverbe chinois" },
+  { text: "Ton cerveau est plus puissant que tu ne le crois. Fais-lui confiance.", author: "Sagesse populaire" },
+  { text: "Chaque matin est une nouvelle chance de devenir meilleur qu'hier.", author: "Anonyme" },
+  { text: "Si tu veux aller vite, marche seul. Si tu veux aller loin, marche ensemble.", author: "Proverbe africain" },
+  { text: "Aucun effort sincère n'est jamais perdu, même si on ne le voit pas encore.", author: "Proverbe africain" },
+  { text: "La lecture est à l'esprit ce que l'exercice est au corps.", author: "Joseph Addison" },
+  { text: "Ton futur appartient à ceux qui croient en la beauté de leurs rêves.", author: "Eleanor Roosevelt" },
+  { text: "Les difficultés d'aujourd'hui sont les forces de demain.", author: "Anonyme" },
+  { text: "Un livre ouvert est un cerveau qui parle ; fermé, un ami qui attend.", author: "Victor Hugo" },
+  { text: "Révise, révise, révise — la répétition est la mère de la maîtrise.", author: "Proverbe d'étudiant" },
+  { text: "Le Niger se construira par ses fils et ses filles instruits.", author: "Sagesse nigérienne" },
+];
+
+const conseils = [
+  { icon: "🧠", titre: "Technique Pomodoro", texte: "Travaille 25 min, fais une pause de 5 min. Ton cerveau retient mieux les informations !" },
+  { icon: "📝", titre: "Prise de notes active", texte: "Résume dans tes propres mots. Si tu peux l'expliquer simplement, tu l'as compris." },
+  { icon: "🌙", titre: "Dors suffisamment", texte: "8h de sommeil est obligatoire. Le cerveau consolide les apprentissages pendant le sommeil." },
+  { icon: "🔄", titre: "Révisions espacées", texte: "Révise une leçon 24h après, puis 1 semaine après, puis 1 mois après. Ça reste en mémoire !" },
+  { icon: "📵", titre: "Sans distractions", texte: "Mets ton téléphone en mode silencieux pendant les sessions de travail. 25 minutes, c'est court !" },
+];
+
+let citIdx = 0;
+function nouvelleCitation() {
+  citIdx = (citIdx + 1) % citations.length;
+  document.getElementById('cit-motivation').textContent = `"${citations[citIdx].text}"`;
+}
+
+function renderMotivation() {
+  document.getElementById('streak-count').textContent = streak;
+  const done = objectifs.filter(o => o.done).length;
+  document.getElementById('obj-done-count').textContent = done;
+
+  // Objectifs
+  const list = document.getElementById('objectifs-list');
+  if (objectifs.length === 0) {
+    list.innerHTML = `<div class="empty-state" style="padding:16px 0;"><div class="empty-icon">✅</div><p>Aucun objectif. Fixe-toi des buts pour aujourd'hui !</p></div>`;
+  } else {
+    list.innerHTML = objectifs.map((o, i) => `
+      <div class="objectif-item ${o.done ? 'done' : ''}" onclick="toggleObjectif(${i})">
+        <div class="objectif-check">${o.done ? '✓' : ''}</div>
+        <div class="objectif-texte">${o.texte}</div>
+        <button class="btn btn-danger btn-sm" style="padding:4px 8px; font-size:11px;" onclick="event.stopPropagation(); supprimerObjectif(${i})">✕</button>
+      </div>`).join('');
+  }
+
+  // Conseils
+  document.getElementById('conseils-list').innerHTML = conseils.map(c => `
+    <div style="display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-bottom:1px solid var(--border);">
+      <div style="font-size:22px; flex-shrink:0;">${c.icon}</div>
+      <div>
+        <div style="font-weight:700; font-size:14px; margin-bottom:2px;">${c.titre}</div>
+        <div style="font-size:13px; color:var(--texte2); line-height:1.4;">${c.texte}</div>
+      </div>
+    </div>`).join('');
+}
+
+function ajouterObjectif() {
+  const val = document.getElementById('obj-input').value.trim();
+  if (!val) { showToast('⚠️ Écris un objectif d\'abord !'); return; }
+  objectifs.push({ texte: val, done: false });
+  save();
+  document.getElementById('obj-input').value = '';
+  renderMotivation();
+  showToast('🎯 Objectif ajouté !');
+}
+
+function toggleObjectif(i) {
+  objectifs[i].done = !objectifs[i].done;
+  save();
+  if (objectifs[i].done) showToast('🎉 Objectif accompli ! Bravo !');
+  renderMotivation();
+  afficherRappel();
+}
+
+function supprimerObjectif(i) {
+  objectifs.splice(i, 1);
+  save();
+  renderMotivation();
+  afficherRappel();
+}
+
+// =================== INIT ===================
+renderMatieres();
+afficherRappel();
+
+// Quotes rotation
+const quotes = [
+  { text: "Le succès, c'est d'aller d'échec en échec sans perdre son enthousiasme.", author: "Winston Churchill" },
+  { text: "L'éducation est l'arme la plus puissante pour changer le monde.", author: "Nelson Mandela" },
+  { text: "La discipline est le pont entre les objectifs et les réalisations.", author: "Jim Rohn" },
+  { text: "Si tu veux aller vite, marche seul. Si tu veux aller loin, marche ensemble.", author: "Proverbe africain" },
+  { text: "La connaissance est la seule richesse que personne ne peut te voler.", author: "Proverbe africain" },
+  { text: "Le Niger se construira par ses fils et ses filles instruits.", author: "Sagesse nigérienne" },
+  { text: "Chaque matin est une nouvelle chance de devenir meilleur qu'hier.", author: "Anonyme" },
+  { text: "Un livre ouvert est un cerveau qui parle ; fermé, un ami qui attend.", author: "Victor Hugo" },
+];
+let qIdx = Math.floor(Math.random() * quotes.length);
+document.getElementById('quote-text').textContent = quotes[qIdx].text;
+
+// =================== ONBOARDING ===================
+function ouvrirOnboarding() {
+  document.getElementById('onboarding-modal').classList.remove('hidden');
+}
+function fermerOnboarding() {
+  document.getElementById('onboarding-modal').classList.add('hidden');
+  localStorage.setItem('df_onboarding_vu', '1');
+}
+if (!localStorage.getItem('df_onboarding_vu')) {
+  ouvrirOnboarding();
+}
+
+// =================== PWA : INSTALLATION ===================
+let deferredInstallPrompt = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = document.getElementById('install-btn');
+  if (btn) btn.style.display = 'block';
+});
+
+function installerApp() {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  deferredInstallPrompt.userChoice.then(() => {
+    deferredInstallPrompt = null;
+    document.getElementById('install-btn').style.display = 'none';
+  });
+}
+
+window.addEventListener('appinstalled', () => {
+  const btn = document.getElementById('install-btn');
+  if (btn) btn.style.display = 'none';
+  showToast('✅ App installée avec succès !');
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
