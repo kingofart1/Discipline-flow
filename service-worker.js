@@ -1,4 +1,4 @@
-const CACHE_NAME = 'discipline-flow-v1';
+const CACHE_NAME = 'discipline-flow-v2';
 const URLS_TO_CACHE = [
   './index.html',
   './manifest.json',
@@ -32,6 +32,18 @@ self.addEventListener('fetch', (event) => {
         }
         return response;
       }).catch(() => cached);
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(
+    clients.matchAll({ type: 'window' }).then((clientList) => {
+      for (const client of clientList) {
+        if (client.url.includes('index.html') && 'focus' in client) return client.focus();
+      }
+      if (clients.openWindow) return clients.openWindow('./index.html');
     })
   );
 });
