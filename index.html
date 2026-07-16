@@ -959,6 +959,12 @@ label.field-label {
           </div>
         </div>
 
+        <div>
+          <label class="field-label">🔔 Rappel quotidien (optionnel)</label>
+          <input type="time" id="mat-heure-rappel">
+          <div style="font-size:11px; color:var(--texte2); margin-top:4px;">Notification envoyée les jours d'étude prévus, jusqu'à ce que l'objectif du jour soit atteint.</div>
+        </div>
+
         <button class="btn btn-primary" onclick="ajouterMatiere()">✅ Ajouter au planning</button>
       </div>
     </div>
@@ -1221,7 +1227,7 @@ label.field-label {
         <div class="aide-icon-box">🔔</div>
         <div>
           <div class="aide-txt-title">Rappels d'objectifs</div>
-          <div class="aide-txt-desc">Ajoute une heure à un objectif du jour pour recevoir une notification. Si tu ne le coches pas, le rappel revient toutes les 20 minutes jusqu'à ce que ce soit fait.</div>
+          <div class="aide-txt-desc">Ajoute une heure de rappel à un objectif du jour, ou à une matière (dans le planning). Tant que ce n'est pas terminé, la notification revient toutes les 20 minutes, puis s'arrête automatiquement.</div>
           <button class="aide-link-btn" onclick="demanderPermissionNotif()">🔔 Activer/vérifier les notifications</button>
         </div>
       </div>
@@ -1467,6 +1473,7 @@ function ajouterMatiere() {
   const nom = document.getElementById('mat-nom').value.trim();
   const heures = parseInt(document.getElementById('mat-heures').value);
   const coeff = parseInt(document.getElementById('mat-coeff').value);
+  const heureRappel = document.getElementById('mat-heure-rappel').value;
 
   if (!nom) { showToast('⚠️ Entre le nom de la matière !'); return; }
   if (!heures || heures < 1) { showToast('⚠️ Entre le nombre d\'heures !'); return; }
@@ -1474,7 +1481,7 @@ function ajouterMatiere() {
   if (selectedJours.length === 0) { showToast('⚠️ Sélectionne au moins un jour !'); return; }
 
   const priorite = getPrioriteFromCoeff(coeff);
-  matieres.push({ id: Date.now(), nom, heures, coeff, priorite: priorite.val, jours: [...selectedJours], color: selectedColor });
+  matieres.push({ id: Date.now(), nom, heures, coeff, priorite: priorite.val, jours: [...selectedJours], color: selectedColor, heureRappel: heureRappel || null });
   save();
   renderMatieres();
 
@@ -1482,6 +1489,7 @@ function ajouterMatiere() {
   document.getElementById('mat-nom').value = '';
   document.getElementById('mat-heures').value = '';
   document.getElementById('mat-coeff').value = '';
+  document.getElementById('mat-heure-rappel').value = '';
   document.getElementById('priorite-preview').style.display = 'none';
   selectedJours = [];
   document.querySelectorAll('.jour-btn').forEach(b => b.classList.remove('selected'));
@@ -1511,7 +1519,7 @@ function renderMatieres() {
       <div class="matiere-color" style="background:${m.color}"></div>
       <div class="matiere-info">
         <div class="matiere-nom">${m.nom}</div>
-        <div class="matiere-detail">${m.heures}h/sem · Coeff ${m.coeff || '?'} · ${priEmoji[m.priorite]} ${m.priorite} · ${m.jours.join(', ')}</div>
+        <div class="matiere-detail">${m.heures}h/sem · Coeff ${m.coeff || '?'} · ${priEmoji[m.priorite]} ${m.priorite} · ${m.jours.join(', ')}${m.heureRappel ? ` · 🔔 ${m.heureRappel}` : ''}</div>
       </div>
       <div class="matiere-actions">
         <button class="btn btn-danger btn-sm" onclick="supprimerMatiere(${m.id})">🗑️</button>
@@ -1951,9 +1959,49 @@ function verifierRappelsObjectifs() {
   }
 }
 
+function getNotifTrackingMatiere(matiereId) {
+  const key = 'df_notifmat_' + today + '_' + matiereId;
+  return JSON.parse(localStorage.getItem(key) || '{"count":0,"lastNotif":0}');
+}
+function saveNotifTrackingMatiere(matiereId, data) {
+  const key = 'df_notifmat_' + today + '_' + matiereId;
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+function verifierRappelsMatieres() {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const maintenant = new Date();
+  const heureActuelle = maintenant.getHours() * 60 + maintenant.getMinutes();
+  const nowTs = maintenant.getTime();
+
+  getMatieresAujourdhui().forEach(m => {
+    if (!m.heureRappel) return;
+
+    const objectifMin = getMinutesObjectifParJour(m);
+    const progressMin = getProgressMatiere(m.id);
+    if (progressMin >= objectifMin) return; // déjà terminé aujourd'hui
+
+    const [h, mnt] = m.heureRappel.split(':').map(Number);
+    const heureCible = h * 60 + mnt;
+    if (heureActuelle < heureCible) return; // pas encore l'heure
+
+    const tracking = getNotifTrackingMatiere(m.id);
+    const minutesDepuisDernier = (nowTs - tracking.lastNotif) / 60000;
+
+    if (!tracking.lastNotif || minutesDepuisDernier >= RELANCE_MINUTES) {
+      const restant = objectifMin - progressMin;
+      envoyerNotification('📚 ' + m.nom, `C'est le moment de travailler cette matière ! Il te reste ${restant} min pour atteindre ton objectif du jour.`);
+      tracking.lastNotif = nowTs;
+      tracking.count = (tracking.count || 0) + 1;
+      saveNotifTrackingMatiere(m.id, tracking);
+    }
+  });
+}
+
 updateNotifBanner();
 verifierRappelsObjectifs();
-setInterval(verifierRappelsObjectifs, 60000); // vérifie chaque minute
+verifierRappelsMatieres();
+setInterval(() => { verifierRappelsObjectifs(); verifierRappelsMatieres(); }, 60000); // vérifie chaque minute
 
 // Quotes rotation
 const quotes = [
